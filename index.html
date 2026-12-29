@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the Poem — Winter Laundry by Gyuyeong Lee</title>
+  <meta name="description" content="Winter Laundry (세탁소 연작), ten poems by Gyuyeong Lee, published as an open agentic website: read, search and quote the poems with the site's own tools.">
+  <link rel="agent-manifest" type="application/json" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">ASK THE POEM <span lang="ko">시에게 묻다</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#collection">The collection</a>
+      <a href="#quotation">Open quotation</a>
+      <a href="#assistant">Ask the poem</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">세탁소 연작 · Winter Laundry — Ten Washes After Midnight</p>
+      <h1 id="hero-title">Ask the poem.</h1>
+      <p class="hero-lead">Ten poems set in a self-service laundromat after midnight, by Gyuyeong Lee (<span lang="ko">이규영</span>). Korean original and English translation, line by line.</p>
+      <p class="hero-body">This is an open agentic website. Every poem can be read, searched and quoted by a visitor's own AI agent through the site's published tools: the collection's manifest, its network definition and its five read actions. Any agent that wants to quote a poem can ask the site, and the site issues up to four lines with the attribution the poem asks for.</p>
+      <p class="hero-actions"><a class="button" href="#collection">Read the collection</a> <a class="button secondary" href="#assistant">Ask the poem</a></p>
+    </section>
+
+    <section id="collection" class="collection" aria-labelledby="collection-title">
+      <h2 id="collection-title">The collection <span class="count"><span id="poem-count">10</span> poems</span></h2>
+      <p class="section-note">Each line is numbered the way the site's quotation tool numbers it. Open a poem to read the Korean original beside the English translation.</p>
+      <div id="collection-list" class="collection-list"></div>
+      <noscript><p>Please enable JavaScript to read the poems here. The collection is also published as machine-readable files: agent-manifest.json and ask_the_poem.network.json.</p></noscript>
+    </section>
+
+    <section id="quotation" class="quotation" aria-labelledby="quotation-title">
+      <h2 id="quotation-title">Open quotation licence</h2>
+      <p>The collection is published under a small open quotation policy that any agent can read with the <code>get_quote_policy</code> tool and act on with <code>request_quote</code>. A quotation of up to <strong id="policy-limit">4</strong> consecutive lines from one poem is allowed, in English or Korean, when the words are kept exactly and the attribution line is given.</p>
+      <ul id="policy-conditions" class="policy-list"></ul>
+      <p class="section-note">A quotation request returns the numbered lines, the required attribution line and a receipt id such as <code>AQ-P06-EN-01-04</code>. Longer excerpts, commercial reprints and anthologies need the poet's permission, which this site cannot grant.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the poem</h2>
+      <p>Ask which poems exist, what a line means, or for the lines that speak to a feeling. When you want to quote, the host's quotation desk issues a licensed quotation with its attribution.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing here can be undone, so nothing asks you to confirm: every tool only reads.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still read the collection above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-tools">
+          <div data-ns-slot="agents"></div>
+          <details class="assistant-settings">
+            <summary>⚙ AI model settings</summary>
+            <div data-ns-slot="settings"></div>
+          </details>
+        </div>
+        <div data-ns-slot="chat"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Winter Laundry (<span lang="ko">세탁소 연작</span>) · poems © 2026 Gyuyeong Lee (<span lang="ko">이규영</span>) · published as an open agentic website for the Open Agentic Web Challenge.</p>
+    <p>Machine-readable: <a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./ask_the_poem.network.json">ask_the_poem.network.json</a> · <a href="./links.json">links.json</a> · network URL: <code>./ask_the_poem</code></p>
+  </footer>
+</body>
+</html>

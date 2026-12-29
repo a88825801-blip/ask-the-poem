@@ -1,0 +1,83 @@
+{
+  "brand": "Ask the Poem — Gyuyeong Lee",
+  "networks": [
+    {
+      "name": "ask_the_poem",
+      "front_man": "poem_host",
+      "hocon": "./ask_the_poem.network.json",
+      "description": "Read, search and quote Winter Laundry, a serial poem in ten washes by Gyuyeong Lee (이규영). Ask what the poems say; the site can issue a licensed quotation of up to four lines with its attribution.",
+      "tags": [
+        "agentified-website",
+        "poetry",
+        "open quotation licence"
+      ],
+      "sample_queries": [
+        "Which poems are in the collection?",
+        "Find the poems that talk about water.",
+        "What does the zipper poem say about people?",
+        "Quote four lines from Spin for a newsletter, in English, with the attribution.",
+        "Quote ten lines from Stain for my magazine.",
+        "Can I buy the book or send the poet a message?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent websites may call this site's published network."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ask_the_poem",
+    "front_man": "poem_host",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d3557"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ask_the_poem",
+        "front_man": "poem_host",
+        "aliases": [
+          "ask_the_poem",
+          "poem_host"
+        ],
+        "url": "ask_the_poem"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_collection",
+      "read_poem",
+      "search_poems",
+      "get_quote_policy",
+      "request_quote"
+    ]
+  }
+}

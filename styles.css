@@ -1,0 +1,209 @@
+/* Ask the Poem — a late-night laundromat: deep navy, lamp yellow, warm paper. */
+:root {
+  --night: #0e1a2b;
+  --night-soft: #17283f;
+  --lamp: #f2c14e;
+  --paper: #f7f3ea;
+  --ink: #1d1b18;
+  --ink-soft: #5b554a;
+  --line: #d9d0bd;
+  --blue: #8fb8d8;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+a { color: #1d4e89; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px clamp(16px, 4vw, 48px);
+  background: var(--night);
+  color: #f4efe2;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand { color: var(--lamp); text-decoration: none; font-weight: 700; letter-spacing: .08em; }
+.brand span { color: #cfd9e4; letter-spacing: 0; font-weight: 400; margin-left: 8px; }
+
+.site-header nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.site-header nav a { color: #dfe7ef; text-decoration: none; font-size: .95rem; }
+.site-header nav a:hover, .site-header nav a:focus-visible { color: var(--lamp); text-decoration: underline; }
+
+main { max-width: 960px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 32px; }
+
+.hero {
+  padding: clamp(32px, 6vw, 72px) 0 clamp(16px, 3vw, 32px);
+}
+
+.eyebrow { color: var(--ink-soft); letter-spacing: .04em; margin: 0 0 8px; font-size: .95rem; }
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: var(--night);
+}
+
+.hero-lead { font-size: clamp(1.1rem, 2vw, 1.3rem); margin: 0 0 12px; }
+.hero-body { max-width: 70ch; color: var(--ink-soft); }
+
+.hero-actions { margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--night);
+  color: #f7f3ea;
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid var(--night);
+}
+.button:hover, .button:focus-visible { background: var(--night-soft); }
+.button.secondary { background: transparent; color: var(--night); }
+.button.secondary:hover, .button.secondary:focus-visible { background: #e7dfcc; }
+
+section { padding: clamp(24px, 4vw, 44px) 0; border-top: 1px solid var(--line); }
+
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 8px; color: var(--night); }
+.count { font-size: .9rem; font-weight: 400; color: var(--ink-soft); margin-left: 10px; letter-spacing: .02em; }
+.section-note { color: var(--ink-soft); font-size: .95rem; }
+
+/* The collection */
+.collection-list { display: grid; gap: 10px; margin-top: 18px; }
+
+.poem-card {
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(14, 26, 43, .04);
+}
+
+.poem-details > summary {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+.poem-details > summary::-webkit-details-marker { display: none; }
+.poem-details > summary:hover { background: #fdf7e6; border-radius: 10px; }
+.poem-details[open] > summary { border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+
+.poem-number { color: var(--lamp); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.poem-heading { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.poem-title-ko { font-size: 1.2rem; font-weight: 700; }
+.poem-title-en { color: var(--ink-soft); font-style: italic; }
+
+.poem-body { padding: 16px 18px 20px; }
+.poem-summary { margin: 0 0 14px; color: var(--ink-soft); max-width: 68ch; }
+
+.poem-text { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+
+.poem-language { margin: 0 0 8px; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); }
+.stanza { margin: 0 0 1.1em; }
+.poem-line { display: inline; }
+.line-number {
+  display: inline-block;
+  min-width: 1.6em;
+  margin-right: .35em;
+  color: #b3a98f;
+  font-size: .72em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  user-select: none;
+}
+.poem-meta { font-size: .85rem; color: var(--ink-soft); margin: 6px 0 0; }
+
+/* Quotation policy */
+.quotation code { background: #ece4d2; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+.policy-list { padding-left: 1.2em; max-width: 70ch; }
+.policy-list li { margin-bottom: 6px; }
+
+/* Assistant */
+.assistant { margin-top: 8px; }
+.assistant-note { color: var(--ink-soft); font-size: .92rem; }
+
+#agent-app {
+  --ns-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ns-bg: #fffdf7;
+  --ns-fg: #1d1b18;
+  --ns-primary: #1d3557;
+  --ns-accent: #1d3557;
+  --ns-border: #cdbfa3;
+  --ns-panelbg: #fffdf7;
+  --ns-msgbg: #f3ead6;
+  --ns-muted: #5b554a;
+  margin-top: 14px;
+}
+
+.assistant-tools { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; margin-top: 14px; align-items: start; }
+.assistant-settings summary { cursor: pointer; padding: 8px 10px; border: 1px solid var(--ns-border); border-radius: 8px; background: #f6eedb; font-size: .92rem; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+
+#agent-app input[type="checkbox"],
+#agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label,
+#agent-app .ns-w-multi label,
+#agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover,
+#agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+
+footer {
+  background: var(--night);
+  color: #cfd9e4;
+  padding: 24px clamp(16px, 4vw, 48px) 32px;
+  font-size: .9rem;
+}
+footer a { color: var(--lamp); }
+footer p { max-width: 960px; margin: 0 auto 8px; }
+
+@media (max-width: 760px) {
+  .poem-text { grid-template-columns: 1fr; }
+  .assistant-tools { grid-template-columns: 1fr; }
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+  #agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+}

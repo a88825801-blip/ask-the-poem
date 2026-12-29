@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ask_the_poem",
+      "front_man": "poem_host",
+      "aliases": [
+        "ask_the_poem",
+        "poem_host"
+      ],
+      "url": "ask_the_poem"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
