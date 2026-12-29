@@ -5,7 +5,7 @@
       "name": "ask_the_poem",
       "front_man": "poem_host",
       "hocon": "./ask_the_poem.network.json",
-      "description": "Read, search and quote Winter Laundry, a serial poem in ten washes by Gyuyeong Lee (이규영). Ask what the poems say; the site can issue a licensed quotation of up to four lines with its attribution.",
+      "description": "Read, search and quote Winter Glasshouse, a serial poem in ten rooms by Gyuyeong Lee (이규영). Ask what the poems say; the site can issue a licensed quotation of up to four lines with its attribution.",
       "tags": [
         "agentified-website",
         "poetry",
@@ -14,9 +14,9 @@
       "sample_queries": [
         "Which poems are in the collection?",
         "Find the poems that talk about water.",
-        "What does the zipper poem say about people?",
-        "Quote four lines from Spin for a newsletter, in English, with the attribution.",
-        "Quote ten lines from Stain for my magazine.",
+        "What does the grafting poem say about becoming one tree?",
+        "Quote four lines from The Glass Door for a newsletter, in English, with the attribution.",
+        "Quote ten lines from The Palm for my magazine.",
         "Can I buy the book or send the poet a message?"
       ]
     }

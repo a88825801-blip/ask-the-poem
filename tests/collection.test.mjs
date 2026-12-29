@@ -46,8 +46,9 @@ test("search_poems finds words in lines and themes, and refuses an empty query",
   assert.ok(found.match_count > 0);
   assert.ok(found.matches.some((m) => m.id === "p03"));
   assert.equal(Collection.search("").ok, false);
-  const korean = Collection.search("세탁기");
+  const korean = Collection.search("온실");
   assert.equal(korean.ok, true);
+  assert.ok(korean.match_count > 0);
 });
 
 test("the open quotation policy allows at most four consecutive lines", () => {
@@ -57,7 +58,8 @@ test("the open quotation policy allows at most four consecutive lines", () => {
   assert.equal(quote.receipt, "AQ-P06-EN-01-04");
   assert.equal(quote.line_count, 4);
   assert.match(quote.attribution, /Gyuyeong Lee/);
-  assert.match(quote.attribution, /Ten Washes After Midnight/);
+  assert.match(quote.attribution, /Winter Glasshouse/);
+  assert.match(quote.attribution, /Ten Rooms Under Glass/);
   assert.match(quote.quote, /^1\. /);
 
   const tooLong = Collection.requestQuote({ poem_id: "p06", start_line: 1, end_line: 5, language: "en" });

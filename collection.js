@@ -7,7 +7,7 @@ import { COLLECTION, POEMS } from "./poems.js";
 
 /** The open quotation licence this collection publishes. */
 export const QUOTE_POLICY = Object.freeze({
-  name: "Winter Laundry Open Quote Policy 1.0",
+  name: "Winter Glasshouse Open Quote Policy 1.0",
   maxLines: 4,
   languages: ["en", "ko"],
   conditions: [
@@ -18,7 +18,7 @@ export const QUOTE_POLICY = Object.freeze({
     "Longer excerpts, commercial reprints and anthologies need the poet's permission, which this site cannot grant.",
   ],
   attributionTemplate:
-    'From "{titleEn} ({titleKo})" by Gyuyeong Lee (이규영), in Winter Laundry — Ten Washes After Midnight, {siteUrl}',
+    'From "{titleEn} ({titleKo})" by Gyuyeong Lee (이규영), in Winter Glasshouse — Ten Rooms Under Glass, {siteUrl}',
   siteUrl: COLLECTION.site_url,
 });
 

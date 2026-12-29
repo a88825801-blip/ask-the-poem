@@ -1,6 +1,6 @@
 # Ask the Poem — an open agentic poetry site
 
-**Winter Laundry (세탁소 연작) — Ten Washes After Midnight**, a serial poem in ten washes by
+**Winter Glasshouse (겨울 온실) — Ten Rooms Under Glass**, a serial poem in ten rooms by
 Gyuyeong Lee (이규영), published as an **open agentic website** for the
 [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) (Cognizant, Devpost;
 submissions close 2027-01-12 01:00 KST).
@@ -45,7 +45,7 @@ Network name: `ask_the_poem` → network URL `…/ask-the-poem/ask_the_poem` (fo
 | `get_collection` | read | collection facts + ten poems: id, number, titles (ko/en), one-line summary, themes, line count |
 | `read_poem` | read | one poem whole, numbered lines in `en`, `ko` or `both`, summary, themes |
 | `search_poems` | read | matches in titles, themes and numbered lines (max 15) |
-| `get_quote_policy` | read | the Winter Laundry Open Quote Policy 1.0: max 4 lines, conditions, attribution template |
+| `get_quote_policy` | read | the Winter Glasshouse Open Quote Policy 1.0: max 4 lines, conditions, attribution template |
 | `request_quote` | read | licensed quotation: numbered lines + attribution + receipt id; refuses > 4 lines, out-of-range lines, unknown ids or languages with a reason |
 
 ## Files
@@ -103,7 +103,7 @@ node conformance/check_site.mjs http://127.0.0.1:8080/ --files-only
 
 - Code: MIT (see `LICENSE`).
 - Runtime: Apache 2.0 (`runtime/LICENSE.txt`).
-- Poems: © 2026 Gyuyeong Lee (이규영). Published under the Winter Laundry Open Quote Policy
+- Poems: © 2026 Gyuyeong Lee (이규영). Published under the Winter Glasshouse Open Quote Policy
   1.0 as stated in `get_quote_policy`.
 
 ## Roadmap
