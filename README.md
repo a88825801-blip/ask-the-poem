@@ -64,6 +64,8 @@ Network name: `ask_the_poem` → network URL `…/ask-the-poem/ask_the_poem` (fo
 | `bridge/` | action bridge for other agent sites: `bridge-actions.js` (shared reads; build-generated `action-bridge.html`, `agent-manifest.json`) |
 | `runtime/` | the reference browser runtime copied from the `agentify-website` skill (Apache 2.0, `runtime/LICENSE.txt`); do not edit it |
 | `tests/` | Node tests of the collection rules and the quote policy |
+| `docs/open-quote-policy-template.md` | the reusable Open Quote Policy pattern for other writers' agentic sites |
+| `.nojekyll` | tells GitHub Pages to serve `.well-known/` and every file verbatim |
 
 ## Run locally
 
@@ -92,11 +94,13 @@ node conformance/check_site.mjs http://127.0.0.1:8080/ --files-only
 
 ## Hosting notes (GitHub Pages)
 
-- GitHub Pages serves the files over HTTPS and sends `Access-Control-Allow-Origin: *` on
-  raw files; `serve_site.mjs` is only needed because GitHub Pages does **not** add the
-  `Content-Type: application/json` header needed by some fetches and has no custom headers.
-  The site works as-is for the manifest, network and runtime; if a browser refuses to load
-  the JSON, put a small CDN/proxy with the JSON content-type in front (planned).
+- The site is published from the `gh-pages` branch on GitHub Pages at
+  https://a88825801-blip.github.io/ask-the-poem/ (HTTPS enforced, `.well-known/` included
+  through `.nojekyll`).
+- Checked on the live host: the public files answer `200` with `Content-Type:
+  application/json` (JSON) / `application/javascript` (modules) and
+  `Access-Control-Allow-Origin: *` on every file, so other sites and agents can read the
+  manifest, the network and the actions.
 - No API keys, tokens or personal data are published in the bundle.
 
 ## Licence
@@ -111,9 +115,11 @@ node conformance/check_site.mjs http://127.0.0.1:8080/ --files-only
 - [x] Collection data (10 poems, ko + en, line numbering) and quote policy engine
 - [x] Agent network (2 agents, 5 site actions), manifest, bridge, build passes
 - [x] Reading page + assistant mount + responsive styles
-- [x] Stage 1 file conformance: PASS (21 checks)
-- [ ] Stage 1 page check (needs Chrome): run `check_site.mjs` without `--files-only`
-- [ ] Node tests under `tests/`
-- [ ] Publish on GitHub Pages and re-run the checker on the public URL
-- [ ] Screenshot(s) and the under-2-minute demo video (English, in the entrant's voice)
-- [ ] Devpost submission: description, URL, video, screenshots
+- [x] Stage 1 file conformance: PASS (all file checks)
+- [x] Node tests under `tests/`: 6/6 pass
+- [x] Publish on GitHub Pages
+- [x] Stage 1 conformance on the live URL, files and page check: **PASS**
+  (`check_site.mjs https://a88825801-blip.github.io/ask-the-poem/`)
+- [x] Screenshots (desktop and mobile)
+- [ ] Under-2-minute demo video (English, in the entrant's voice, public on YouTube)
+- [ ] Devpost submission: add the video link and send
